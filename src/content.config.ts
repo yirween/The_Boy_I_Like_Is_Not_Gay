@@ -1,9 +1,11 @@
-// src/content/config.ts
-import { defineCollection, z } from 'astro:content';
+// src/content.config.ts
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // 动态卡片集合（对应 src/content/dynamics/ 下的所有 .md 文件）
 const dynamics = defineCollection({
-  type: 'content',               // 内容类型：Markdown 文件
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/dynamics' }),
   schema: z.object({
     title: z.string(),            // 页面标题，如 '动态-2026-08-31-21-30'
     author: z.string(),           // 作者，如 'yirween'
